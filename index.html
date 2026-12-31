@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SURVIVOR : 심야의 생존자</title>
+<meta name="description" content="해가 지고, 다시 떠오르지 않았다. 5분을 버티고 보스를 쓰러뜨리는 무료 브라우저 생존 액션 게임. PC·휴대폰에서 설치 없이 바로.">
+<meta name="theme-color" content="#07060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SURVIVOR : 심야의 생존자">
+<meta property="og:description" content="5분을 버티고 보스를 쓰러뜨려라. 설치 없이 바로 하는 무료 생존 액션 게임.">
+<meta property="og:image" content="https://lovebeck1003-sketch.github.io/survivor/img/hero.jpg">
+<style>
+  :root { --bg:#07060f; --panel:#120e22; --line:#2c2546; --text:#e9e6f4; --dim:#a7a2bd; --amber:#ffd36b; --violet:#c9a6ff; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--text); line-height:1.7; word-break:keep-all;
+    font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Segoe UI',sans-serif; }
+  img { display:block; width:100%; }
+  .wrap { width:min(1080px, 100% - 40px); margin-inline:auto; }
+  section { padding:88px 0; }
+  h2 { font-size:clamp(26px, 4vw, 38px); line-height:1.3; letter-spacing:-.5px; }
+  .lead { color:var(--dim); margin-top:10px; max-width:56ch; }
+
+  .play { display:inline-block; padding:16px 38px; border-radius:8px; background:var(--amber); color:#1b1406;
+    font-size:19px; font-weight:800; text-decoration:none; transition:transform .15s, box-shadow .15s; }
+  .play:hover { transform:translateY(-2px); box-shadow:0 8px 34px rgba(255,211,107,.35); }
+  a:focus-visible { outline:3px solid var(--violet); outline-offset:4px; }
+
+  /* 첫 화면 */
+  .hero { position:relative; min-height:min(100svh, 860px); display:flex; align-items:center; padding:60px 0; overflow:hidden; }
+  .hero .bg { position:absolute; inset:0; background:url(img/hero.jpg) 50% 50%/cover; }
+  .hero .bg::after { content:''; position:absolute; inset:0;
+    background:linear-gradient(90deg, rgba(7,6,15,.96) 0%, rgba(7,6,15,.78) 36%, rgba(7,6,15,0) 68%), linear-gradient(0deg, var(--bg) 0%, rgba(7,6,15,0) 26%); }
+  .hero .wrap { position:relative; }
+  .hero h1 { font-size:clamp(46px, 9vw, 104px); line-height:1; font-weight:900; letter-spacing:.02em; color:var(--amber);
+    text-shadow:0 0 44px rgba(255,190,80,.4); }
+  .hero .ko { font-size:clamp(17px, 2.2vw, 22px); letter-spacing:.24em; margin-top:12px; }
+  .hero .hook { font-size:clamp(20px, 2.7vw, 28px); line-height:1.6; margin:34px 0 32px; }
+  .hero .hook em { font-style:normal; color:var(--amber); }
+  .hero .free { color:var(--dim); font-size:15px; margin-top:16px; }
+
+  /* 오늘의 밤 */
+  .night { background:linear-gradient(180deg, var(--bg), #150e2b 50%, var(--bg)); }
+  .night .box { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; }
+  .tonight { background:var(--panel); border:2px solid #6b4fb0; border-radius:14px; padding:30px 26px; text-align:center; }
+  .tonight .ico { font-size:62px; line-height:1.2; }
+  .tonight .nm { font-size:27px; font-weight:800; color:var(--violet); }
+  .tonight .ds { color:var(--amber); margin-top:6px; }
+  .tonight .next { color:var(--dim); font-size:14px; margin-top:16px; padding-top:14px; border-top:1px solid var(--line); }
+
+  /* 다섯 단계 */
+  .stages { display:grid; grid-template-columns:repeat(6, 1fr); gap:16px; margin-top:36px; }
+  .stages figure { grid-column:span 2; background:var(--panel); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  .stages figure:nth-child(-n+2) { grid-column:span 3; }
+  .stages img { aspect-ratio:16/9; object-fit:cover; }
+  .stages figcaption { padding:13px 16px 15px; }
+  .stages b { display:block; font-size:17px; }
+  .stages span { color:var(--dim); font-size:14.5px; }
+
+  /* 무기 진화 */
+  .evo { display:grid; grid-template-columns:repeat(2, 1fr); gap:0 48px; margin-top:28px; list-style:none; }
+  .evo li { display:grid; grid-template-columns:1fr 24px 1.15fr; align-items:center; padding:15px 0; border-bottom:1px solid var(--line); }
+  .evo i { font-style:normal; color:var(--dim); }
+  .evo strong { color:var(--violet); }
+
+  .end { text-align:center; padding:110px 0 100px; background:radial-gradient(ellipse at 50% 100%, rgba(255,150,60,.24), transparent 62%); }
+  .end .lead { margin:12px auto 30px; }
+  footer { text-align:center; padding:22px; font-size:13.5px; color:var(--dim); }
+  footer a { color:inherit; }
+
+  @media (max-width:760px) {
+    section { padding:60px 0; }
+    .hero { align-items:flex-end; min-height:100svh; padding:0 0 44px; }
+    .hero .bg { background-position:85% 0; background-size:auto 62%; background-repeat:no-repeat; }
+    .hero .bg::after { background:linear-gradient(0deg, var(--bg) 40%, rgba(7,6,15,.72) 58%, rgba(7,6,15,0) 82%); }
+    .hero .hook { margin:20px 0 24px; font-size:min(20px, 4.7vw); }
+    .play { display:block; text-align:center; }
+    .night .box { grid-template-columns:1fr; gap:26px; }
+    .stages { grid-template-columns:1fr; }
+    .stages figure, .stages figure:nth-child(-n+2) { grid-column:auto; }
+    .evo { grid-template-columns:1fr; }
+    .evo li { font-size:15px; }
+  }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .play { transition:none; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="bg"></div>
+  <div class="wrap">
+    <h1>SURVIVOR</h1>
+    <div class="ko">심야의 생존자</div>
+    <p class="hook">해가 지고, 다시 떠오르지 않았다.<br>마지막 등불을 들고 <em>새벽을 되찾으러</em> 가자.</p>
+    <a class="play" href="./survivor.html">지금 플레이</a>
+    <p class="free">무료 · 설치 없음 · PC와 휴대폰 모두 가능</p>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="wrap">
+    <h2>5분만 버티면, 보스가 온다</h2>
+    <p class="lead">공격은 전부 자동이에요. 움직이고, 피하고, 보석을 모아 강해지세요. 다섯 곳의 밤마다 다른 보스가 기다려요.</p>
+    <div class="stages">
+      <figure><img src="img/stage1.jpg" alt="묘지에서 몰려오는 적과 싸우는 게임 화면" loading="lazy"><figcaption><b>묘지</b><span>해골 왕. 이 밤의 첫 문지기</span></figcaption></figure>
+      <figure><img src="img/stage2.jpg" alt="어두운 숲에서 적에게 둘러싸인 게임 화면" loading="lazy"><figcaption><b>어두운 숲</b><span>거미 여왕. 숲의 잠을 지키는 자</span></figcaption></figure>
+      <figure><img src="img/stage3.jpg" alt="폐허 도시에서 적의 무리와 싸우는 게임 화면" loading="lazy"><figcaption><b>폐허 도시</b><span>강철 골렘. 떠난 도시를 아직 지킨다</span></figcaption></figure>
+      <figure><img src="img/stage4.jpg" alt="공허의 눈이 십자 레이저를 쏘는 게임 화면" loading="lazy"><figcaption><b>심연</b><span>공허의 눈. 밤이 흘러나오는 구멍</span></figcaption></figure>
+      <figure><img src="img/stage5.jpg" alt="심야의 군주가 월식을 쓰는 게임 화면" loading="lazy"><figcaption><b>군주의 성</b><span>심야의 군주. 밤을 멈춘 자</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="night">
+  <div class="wrap box">
+    <div>
+      <h2>매일 밤, 규칙이 바뀐다</h2>
+      <p class="lead">거인이 몰려오는 밤, 모두가 빨라지는 밤, 번개만 쓸 수 있는 밤. 그날 처음 깨면 골드를 받고, 며칠 연속으로 깨면 보상이 더 커져요.</p>
+    </div>
+    <div class="tonight">
+      <div class="ico" id="nIco">🌙</div>
+      <div class="nm" id="nNm">오늘의 밤</div>
+      <div class="ds" id="nDs">매일 다른 규칙으로 도전하세요</div>
+      <div class="next" id="nNext"></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>끝까지 키우면 무기가 진화한다</h2>
+    <p class="lead">무기 13가지, 캐릭터 6명. 레벨업할 때마다 무엇을 고르느냐에 따라 매 판이 달라져요.</p>
+    <ul class="evo">
+      <li><span>🏹 조준 사격</span><i>→</i><strong>🌠 폭풍의 궁수</strong></li>
+      <li><span>⚡ 연쇄 번개</span><i>→</i><strong>🌩️ 뇌신의 분노</strong></li>
+      <li><span>🔮 수호 구체</span><i>→</i><strong>🪐 성운의 고리</strong></li>
+      <li><span>❄️ 냉기 파동</span><i>→</i><strong>🧊 절대영도</strong></li>
+      <li><span>💎 프리즘 광선</span><i>→</i><strong>🌈 무지개 분광</strong></li>
+      <li><span>🛰️ 위성 포격</span><i>→</i><strong>🔱 궤도 폭격</strong></li>
+    </ul>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap">
+    <h2>새벽은 네가 가져와야 한다</h2>
+    <p class="lead">한 판 5분이면 충분해요.</p>
+    <a class="play" href="./survivor.html">지금 플레이</a>
+  </div>
+</section>
+</main>
+
+<footer><a href="https://lovebeck1003-sketch.github.io/siwoogame/">SIWOO GAMES 다른 게임 보기</a></footer>
+
+<script>
+  // 오늘의 밤: survivor.html 의 NIGHTS 와 순서·이름을 똑같이 맞출 것
+  const NIGHTS = [
+    ['👹', '거인의 밤', '적이 거대하고 체력은 3배'],
+    ['💨', '폭주의 밤', '나도 적도 1.5배 빠르게'],
+    ['💥', '유리 대포의 밤', '공격력 3배, 체력은 절반'],
+    ['⚡', '번개의 밤', '무기는 오직 연쇄 번개'],
+    ['💰', '황금의 밤', '황금 고블린이 계속 나온다'],
+  ];
+  const d = new Date(), day = Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())/864e5);
+  const n = NIGHTS[day % 5], m = NIGHTS[(day + 1) % 5], put = (id, t) => { document.getElementById(id).textContent = t; };
+  put('nIco', n[0]); put('nNm', '오늘은 ' + n[1]); put('nDs', n[2]); put('nNext', `내일은 ${m[0]} ${m[1]}`);
+  // 휴대폰이 저장해 둔 옛 버전 대신 항상 최신 게임을 열게 함
+  document.querySelectorAll('.play').forEach(a => a.addEventListener('click', () => { a.href = './survivor.html?t=' + Date.now(); }));
+</script>
+</body>
+</html>
